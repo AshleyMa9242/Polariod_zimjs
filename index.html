@@ -369,9 +369,9 @@
             function upload() { if (!waking) fileInput.click() } // not while the camera is on its way
             // a small pill under the button, lined up with its right edge
             const hint = new Label({
-                text: "Take or upload photos and videos", size: 13, font: "Special Elite", color: hintInk,
-                backgroundColor: "rgba(255,248,236,.92)", paddingH: 10, paddingV: 4, corner: 12
-            }).sha(...softShadow).pos(15, 15 + 38 + 6, RIGHT, TOP)
+                text: "Photo/video", size: 11, font: "Special Elite", color: ink, // short, so it stays narrower than Upload
+                backgroundColor: cream, paddingH: 10, paddingV: 4, corner: 11
+            }).pos(15, 15 + 38 + 6, RIGHT, TOP)
             let uploads = 0
             function addUpload(img) { // an image or a playing video
                 // crop the longer side so the image fills the photo window, like the camera picture does
@@ -509,6 +509,11 @@
             // bin, alone at the bottom right, 60px tall like the stickers: drop a photo on it to throw it away
             const bin = new Pic("bin.png").sca(itemH / 378).centerReg(S)
             bin.loc(W - 15 - bin.width / 2, trayMid) // right edge lines up with Export, centered with the tray
+
+            // credit line: small and faint inside the sticker tray, bottom right, under the stickers (they end 18px above the tray bottom)
+            const credit = new Label("© Ashley · Built with ZIM.js · Images from Pinterest, rights belong to original creators", 9, "Special Elite", hintInk).alp(.55)
+            credit.loc(bin.x - bin.width / 2 - 12 - 16 - credit.width, trayY + 96 - 4 - credit.height) // 16px in from the tray's right edge, 4px up from its bottom
+            // not draggable; Export only draws photos and drawing, so it stays out
 
             // tap a photo: Text puts a typewriter-font text box there, Time puts today's date; both can be dragged
             function addText(pic, p) {
@@ -683,7 +688,7 @@
                 trayBox.top()
                 crayonBox.top() // crayons stay above new photos
                 tray.top() // stickers too
-                ;[toolPill, textBtn, timeBtn, undoBtn, saveBtn, exportBtn, bgBtn, uploadBtn, hint, bin, counter].forEach(b => b.top()) // buttons and bin too
+                ;[toolPill, textBtn, timeBtn, undoBtn, saveBtn, exportBtn, bgBtn, uploadBtn, hint, bin, counter, credit].forEach(b => b.top()) // buttons and bin too
             }
 
             const button = new Circle(32, faint).loc(75, 171,polaroid).tap(() => {
